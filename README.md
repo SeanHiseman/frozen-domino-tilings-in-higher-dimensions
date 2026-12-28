@@ -2,13 +2,14 @@
 
 A flip switches two parallel dominoes in a square. A trit switches three mutually perpendicular dominoes in a 2×2×2 block. In three dimensions these two moves [connect all tilings of every box of even volume](https://github.com/SeanHiseman/Connectivity-of-domino-tilings-in-3D-boxes). Is this also true in higher dimensions?
 
-**No, for every dimension d ≥ 6.** Some boxes have a *frozen* tiling: it has no flip and no trit at all, although the box has other tilings. Dimensions 4 and 5 are open.
+**No, for every dimension d ≥ 5.** Some boxes have a *frozen* tiling: it has no flip and no trit at all, although the box has other tilings. Dimension 4 is open.
 
 | Dimension | Box with a frozen tiling | Proof |
 |---|---|---|
 | d ≥ 8 | {2}⁸ × any box | [by hand](PROOF.md#1-the-field-tiling) |
 | d ≥ 7 | 2×2×2×2×2×4×4, also × any box | [explicit tiling](tilings/2x2x2x2x2x4x4.json), checked by computer |
 | d = 6 | 4×4×4×4×4×4 | [explicit tiling](tilings/4x4x4x4x4x4.json), checked by computer |
+| d = 5 | 114×6×6×6×6 | [explicit tiling](tilings/114x6x6x6x6.json), checked by computer |
 
 **The tiling of {2}⁸.** Name the eight axes by the elements of the field F₈. A cell is a set V of axes, those on which its coordinate is 1. Let g be any element of F₈ other than 0 and 1. Join every V with an even number of elements to the cell that differs from it on the axis g·ΣV, where ΣV is the sum of the elements of V in F₈.
 
@@ -28,13 +29,13 @@ If your shell does not expand `*`, give the file names. A tiling file has the fo
 
 ## Files
 
-* `PROOF.md`: definitions, theorem and proofs, and what is known in dimensions 4 and 5.
-* `tilings/`: five frozen tilings. The two with a last side of 3 are examples for the products with other boxes.
+* `PROOF.md`: definitions, theorem and proofs, and what is known in dimension 4.
+* `tilings/`: six frozen tilings. The two with a last side of 3 are examples for the products with other boxes.
 * `code/verify_box.py`, `code/verify_box.js`: the checkers.
 * `code/field_tiling.py`: builds the tilings of {2}⁸ and {2}⁸×3 and counts moves for the fields with 4, 8 and 16 elements.
 * `code/shortest_cycle.py`: the shortest alternating cycle of the tilings of {2}⁸.
 * `code/disjoint.py`: extends a frozen tiling to a product with another box.
-* `code/search.py`: the SAT search. It needs `numpy`, `scipy` and `python-sat`. For example, `python search.py 2x2x2x2x2x4x4 8 280 1` and `python search.py 4x4x4x4x4x4 32 280 2` find frozen tilings, and `python search.py 2x2x2x2x2x2x2 1 240 1` finds that {2}⁷ has none.
+* `code/search.py`: the SAT search. It needs `numpy`, `scipy` and `python-sat`. For example, `python search.py 2x2x2x2x2x4x4 8 280 1` and `python search.py 4x4x4x4x4x4 32 280 2` find frozen tilings, and `python search.py 2x2x2x2x2x2x2 1 240 1` finds that {2}⁷ has none. The five-dimensional tiling comes from a different search, which is described in `PROOF.md` but not included.
 
 ## Related work
 

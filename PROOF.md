@@ -2,13 +2,14 @@
 
 A *box* is a grid box $[n_1]\times\dots\times[n_d]$ with all sides at least 2 and any dimension $d\ge1$. A domino covers two cells that differ by one step along one axis. An *alternating cycle* of a tiling is a cycle of the grid graph in which every second edge is a domino. Switching an alternating cycle of length 4 is a *flip*. Switching three dominoes, one along each of three axes, in a $2\times2\times2$ block without two opposite corners is a *trit*. A tiling is *frozen* if it has no flip and no trit. If a box has a frozen tiling and a second tiling, flips and trits do not connect its tilings.
 
-**Theorem.** For every $d\ge6$ there is a $d$-dimensional box of even volume whose tilings are not connected by flips and trits. More precisely, these boxes have frozen tilings:
+**Theorem.** For every $d\ge5$ there is a $d$-dimensional box of even volume whose tilings are not connected by flips and trits. More precisely, these boxes have frozen tilings:
 
 1. $\lbrace 2\rbrace^8$ and $\lbrace 2\rbrace^8\times X$ for every box $X$;
 2. $2\times2\times2\times2\times2\times4\times4$ and its product with every box $X$;
-3. $4\times4\times4\times4\times4\times4$.
+3. $4\times4\times4\times4\times4\times4$;
+4. $114\times6\times6\times6\times6$.
 
-Part 1 has a proof by hand, in sections 1 and 2. Parts 2 and 3 rest on explicit tilings that are checked by computer, in section 3. Every box in the list has an even side. Its tiling with all dominoes parallel to that side has a flip, so it is a second tiling.
+Part 1 has a proof by hand, in sections 1 and 2. Parts 2, 3 and 4 rest on explicit tilings that are checked by computer, in section 3. Every box in the list has an even side. Its tiling with all dominoes parallel to that side has a flip, so it is a second tiling.
 
 **Cycles of length 6.** A 6-cycle of the grid graph uses each axis an even number of times. If it uses at most two axes, it is the boundary of a $2\times3$ rectangle of cells, which has a chord. If it uses three axes, twice each, it lies in a $2\times2\times2$ block and misses one black and one white cell of it. If these two are neighbours, the cycle again has a chord. If they are opposite corners, there is no chord. A chord cuts the 6-cycle into two 4-cycles. If the 6-cycle is alternating, one of the two contains two of its three dominoes and is alternating too. So a tiling is frozen exactly when it has no alternating cycle of length 4 or 6.
 
@@ -41,9 +42,9 @@ If there are none, the cycle lies in one layer, and $T$ or $T'$ is not frozen. I
 
 $T(g,0)$ and $T(g,t)$ with $t\ne0$ have no common domino, because every black cell is joined along different axes. So $\lbrace 2\rbrace^8\times X$ has a frozen tiling for every $X$. This proves part 1 and the theorem for every $d\ge8$.
 
-## 3. Dimensions 7 and 6
+## 3. Dimensions 7, 6 and 5
 
-The files [`tilings/2x2x2x2x2x4x4.json`](tilings/2x2x2x2x2x4x4.json) and [`tilings/4x4x4x4x4x4.json`](tilings/4x4x4x4x4x4.json) list the dominoes of two frozen tilings. A SAT solver found them among the tilings with a symmetry group of order 8 and 32 (`code/search.py`), but the result does not depend on the solver. Two programs check the lists from the definitions:
+The files [`tilings/2x2x2x2x2x4x4.json`](tilings/2x2x2x2x2x4x4.json), [`tilings/4x4x4x4x4x4.json`](tilings/4x4x4x4x4x4.json) and [`tilings/114x6x6x6x6.json`](tilings/114x6x6x6x6.json) list the dominoes of three frozen tilings. A SAT solver found the first two among the tilings with a symmetry group of order 8 and 32 (`code/search.py`). It found the third by growing a tube with cross-section $6\times6\times6\times6$ layer by layer from a closed end, with a symmetry group of order 16 acting on the cross-section, and joining the tube to a mirror image of itself. The whole tiling has a symmetry group of order 32. The length 114 comes from the search, and shorter boxes are not excluded. The results do not depend on the solver. Two programs check the lists from the definitions:
 
 * `code/verify_box.py` checks that the list is a tiling and follows all alternating walks of length 4 and 6.
 * `code/verify_box.js` checks the same by inspecting every unit square and every $2\times2\times2$ block.
@@ -54,6 +55,7 @@ Neither finds a flip or a trit.
 |---|---|---|---|---|---|
 | 2×2×2×2×2×4×4 | 256 | 3,488 | 3,280 | 0 | 0 |
 | 4×4×4×4×4×4 | 2,048 | 34,560 | 34,560 | 0 | 0 |
+| 114×6×6×6×6 | 73,872 | 1,103,760 | 952,200 | 0 | 0 |
 
 Reflecting the first tiling in axes 3 and 6 (counted from 0) gives a second frozen tiling without a common domino (`code/disjoint.py`). By the Lemma, $2\times2\times2\times2\times2\times4\times4\times X$ has a frozen tiling for every $X$. This proves part 2.
 
@@ -65,9 +67,9 @@ The shortest alternating cycle of $T(g,0)$ has length 8 for $q=8$ and every allo
 
 According to a SAT solver, $\lbrace 2\rbrace^d$ has no frozen tiling for $4\le d\le7$. For $d=2$ and $d=3$ there is none either. So 8 is the smallest dimension $d\ge2$ in which this cube has one. The solver's answers have no certificate.
 
-## 5. Dimensions 4 and 5
+## 5. Dimension 4 and small boxes
 
-These dimensions are open. A box can also fail to be connected without having a frozen tiling. According to the same solver, again without certificates, these boxes have no frozen tiling:
+Dimension 4 is open. A box can also fail to be connected without having a frozen tiling. According to the same solver, again without certificates, these boxes have no frozen tiling:
 
 * $d=4$: 2×2×2×2, 2×2×3×3, 2×3×3×3, 3×3×4×N for N = 2, 3, 4, 4×4×4×N for N = 2, 3, 4, 5, 4×4×5×5 and 2×6×6×6;
 * $d=5$: 2×2×2×2×2, 2×2×2×2×3, 2×2×2×4×4 and 2×3×3×3×3.
