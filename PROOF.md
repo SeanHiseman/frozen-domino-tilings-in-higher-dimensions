@@ -44,7 +44,7 @@ $T(g,0)$ and $T(g,t)$ with $t\ne0$ have no common domino, because every black ce
 
 ## 3. Dimensions 7, 6 and 5
 
-The files [`tilings/2x2x2x2x2x4x4.json`](tilings/2x2x2x2x2x4x4.json), [`tilings/4x4x4x4x4x4.json`](tilings/4x4x4x4x4x4.json) and [`tilings/114x6x6x6x6.json`](tilings/114x6x6x6x6.json) list the dominoes of three frozen tilings. A SAT solver found the first two among the tilings with a symmetry group of order 8 and 32 (`code/search.py`). It found the third by growing a tube with cross-section $6\times6\times6\times6$ layer by layer from a closed end, with a symmetry group of order 16 acting on the cross-section, and joining the tube to a mirror image of itself. The whole tiling has a symmetry group of order 32. The length 114 comes from the search, and shorter boxes are not excluded. The results do not depend on the solver. Two programs check the lists from the definitions:
+The files [`tilings/2x2x2x2x2x4x4.json`](tilings/2x2x2x2x2x4x4.json), [`tilings/4x4x4x4x4x4.json`](tilings/4x4x4x4x4x4.json) and [`tilings/114x6x6x6x6.json`](tilings/114x6x6x6x6.json) list the dominoes of three frozen tilings. A SAT solver found the first two among the tilings with a symmetry group of order 8 and 32 (`code/search.py`). It found the third by growing a tube with cross-section $6\times6\times6\times6$ layer by layer from a closed end, with a symmetry group of order 16 acting on the cross-section, and joining the tube to its image under a symmetry that reverses the long axis. The whole tiling has a symmetry group of order 32. The length 114 comes from the search, and shorter boxes are not excluded. The results do not depend on the solver. Two programs check the lists from the definitions:
 
 * `code/verify_box.py` checks that the list is a tiling and follows all alternating walks of length 4 and 6.
 * `code/verify_box.js` checks the same by inspecting every unit square and every $2\times2\times2$ block.
@@ -69,11 +69,10 @@ According to a SAT solver, $\lbrace 2\rbrace^d$ has no frozen tiling for $4\le d
 
 ## 5. Dimension 4 and small boxes
 
-Dimension 4 is open. A box can also fail to be connected without having a frozen tiling. According to the same solver, again without certificates, these boxes have no frozen tiling:
+Dimension 4 is open. [DIMENSION4.md](DIMENSION4.md) contains what is proved: the boxes a×b×2×2 are connected by flips and trits, and a frozen tiling of a four-dimensional box must satisfy strong conditions. It also lists four-dimensional boxes without a frozen tiling. A box can also fail to be connected without having a frozen tiling.
 
-* $d=4$: 2×2×2×2, 2×2×3×3, 2×3×3×3, 3×3×4×N for N = 2, 3, 4, 4×4×4×N for N = 2, 3, 4, 5, 4×4×5×5 and 2×6×6×6;
-* $d=5$: 2×2×2×2×2, 2×2×2×2×3, 2×2×2×4×4 and 2×3×3×3×3.
+According to a SAT solver, again without certificates, the five-dimensional boxes 2×2×2×2×2, 2×2×2×2×3, 2×2×2×4×4 and 2×3×3×3×3 have no frozen tiling.
 
 ## Status
 
-No mathematician has reviewed the proof yet.
+No mathematician has reviewed the proofs in this file and in DIMENSION4.md yet.
