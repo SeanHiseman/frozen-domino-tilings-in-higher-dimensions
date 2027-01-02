@@ -17,6 +17,8 @@ A flip switches two parallel dominoes in a square. A trit switches three mutuall
 
 **Dimension 4.** Flips and trits connect all tilings of every box a×b×2×2. A frozen tiling of any four-dimensional box must branch: however the dominoes are projected along two axes onto the other two, some cell is left in at least three directions. The proofs are in [DIMENSION4.md](DIMENSION4.md).
 
+The infinite tube 4×4×4×ℤ does have a frozen tiling, with period 4 and no net flux along the tube ([file](tubes/4x4x4.json), checked by computer). So do 2×4×8×ℤ, 4×4×8×ℤ and 6×6×6×ℤ. A box also has ends, so this does not settle dimension 4.
+
 No mathematician has reviewed these proofs yet.
 
 ## Checking the tilings
@@ -27,6 +29,8 @@ The two checkers share no code and need only the standard libraries of Python an
 cd code
 python verify_box.py ../tilings/*.json
 node verify_box.js ../tilings/*.json
+python verify_tube.py ../tubes/*.json
+node verify_tube.js ../tubes/*.json
 ```
 
 If your shell does not expand `*`, give the file names. A tiling file has the form `{"box": [sides], "dominoes": [[cell, cell], ...]}`, with coordinates counted from 0.
@@ -37,6 +41,8 @@ If your shell does not expand `*`, give the file names. A tiling file has the fo
 * `DIMENSION4.md`: theorems and proofs for dimension 4.
 * `tilings/`: six frozen tilings. The two with a last side of 3 are examples for the products with other boxes.
 * `code/verify_box.py`, `code/verify_box.js`: the checkers.
+* `tubes/`: four frozen tilings of infinite tubes of dimension 4. A file has the form `{"section": [sides], "period": m, "dominoes": [[cell, cell], ...]}`, and the last coordinate runs along the tube.
+* `code/verify_tube.py`, `code/verify_tube.js`: the checkers for these.
 * `code/field_tiling.py`: builds the tilings of {2}⁸ and {2}⁸×3 and counts moves for the fields with 4, 8 and 16 elements.
 * `code/shortest_cycle.py`: the shortest alternating cycle of the tilings of {2}⁸.
 * `code/disjoint.py`: extends a frozen tiling to a product with another box.

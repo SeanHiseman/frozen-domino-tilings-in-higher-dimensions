@@ -157,9 +157,33 @@ The symmetries of a four-dimensional box form a group whose order divides $2^7\c
 
 According to a SAT solver, without certificates, these four-dimensional boxes have no frozen tiling: 2×3×3×3, 4×4×5×5, and for every N ≥ 2 the boxes 2×3×8×N, 2×3×10×N, 2×4×6×N, 2×4×8×N, 2×5×6×N, 2×6×6×N, 3×3×4×N, 3×3×6×N, 3×4×6×N, 3×5×6×N and 4×4×4×N. For large N the first two to five layers already cannot be covered without a flip or a trit (`code/layers.py`). These boxes could still fail to be connected in another way. The boxes a×b×2×2 are connected by Theorem A.
 
-## 7. Computer checks
+## 7. Frozen tilings of tubes (computed)
 
-The proofs do not depend on these.
+Theorem 1 does not extend to tubes with a three-dimensional cross-section, and the long sides of a box are no obstacle to a frozen tiling.
+
+**Computed result.** The infinite tubes $4\times4\times4\times\mathbb Z$, $2\times4\times8\times\mathbb Z$, $4\times4\times8\times\mathbb Z$ and $6\times6\times6\times\mathbb Z$ have frozen tilings with period 4 along the tube and flux 0.
+
+The flux is defined as in section 2. The tilings are the files in [`tubes/`](tubes). A computer search found them. The result rests only on the files and on the two programs that check them:
+
+* `code/verify_tube.py` follows all alternating walks of length 4 and 6 in the infinite tube.
+* `code/verify_tube.js` inspects every unit square and every $2\times2\times2$ block.
+
+| Cross-section | Dominoes per period | Unit squares | $2\times2\times2$ blocks | Flips | Trits |
+|---|---|---|---|---|---|
+| 4×4×4 | 128 | 1,008 | 540 | 0 | 0 |
+| 2×4×8 | 128 | 920 | 460 | 0 | 0 |
+| 4×4×8 | 256 | 2,176 | 1,212 | 0 | 0 |
+| 6×6×6 | 432 | 3,960 | 2,300 | 0 | 0 |
+
+**Consequence.** Let $S$ be one of these cross-sections and $m\ge8$ a multiple of 4. Then $S\times C_m$ has two tilings of flux 0 that are not joined. One is the frozen tiling. In the other, every layer $S\times\lbrace t\rbrace$ is tiled by parallel dominoes, so it has a flip and is a different tiling. For $m\ge8$ no cycle of length 4 or 6 winds round the circle, so no such cycle is excluded here. For $[a]\times[b]\times C_m$ the flux alone decides, by Theorem 1.
+
+The flux 0 matters. A closed box has flux 0 through every cross-section. Frozen tilings of tubes with a large flux are trivial: let all dominoes run along the tube and point the same way from their even ends.
+
+This does not decide dimension 4. A box also has two ends, and no frozen tiling that closes an end of such a tube is known.
+
+## 8. Computer checks
+
+The proofs do not depend on these. Section 7 does.
 
 * `code/classes.js` lists all tilings and finds their classes. The boxes 1×2, 1×5, 2×2, 2×3, 2×4 and 3×3 times 2×2 have one class each. For 21 tubes up to 2×4×C₄, 3×3×C₄ and 2×3×C₆ the classes are the flux values.
 * `code/cylinder.js` tests the lemmas used in step 1 of Theorem 1 and carries out every line move by move. It covers every slab, with any holes and every non-crossing pairing, on seven cylinders up to 2×C₆ and 3×C₄, and random slabs on 4×C₄, 3×C₆ and 2×C₈.
